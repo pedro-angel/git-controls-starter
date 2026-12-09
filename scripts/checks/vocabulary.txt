@@ -1,7 +1,8 @@
 # Machine-readable target vocabulary for the dev-environment facade.
 # Consumed by conformance checkers — reference implementation:
-# vocabulary-conformance.sh beside this file (see SKILL.md "Enforcement");
-# the prose in SKILL.md carries each name's promise and defines the
+# vocabulary-conformance.sh beside this file. In the dev-environment-facade
+# skill of the engineering-discipline plugin, references/vocabulary.md
+# carries each name's promise and references/conformance.md defines the
 # capability tokens.
 # Format (tab-separated): <tier>	<name>	[capability]	[role]
 #   tier:       universal | family | prefix | banned
@@ -14,8 +15,8 @@
 #               mutating — optional (allowed, never required); must never
 #                          run inside `check`
 #               optional — allowed, not required, when the capability fires
-# Checkers use prefix rows only to derive bare-remainder bans (SKILL.md
-# "Enforcement"); prefix-rebinding judgments stay with review.
+# Checkers use prefix rows only to derive bare-remainder bans
+# (references/conformance.md); prefix-rebinding judgments stay with review.
 universal	help
 universal	setup
 universal	test	-	floor
