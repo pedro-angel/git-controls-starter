@@ -1,19 +1,15 @@
 #!/bin/sh
-# Target-vocabulary conformance check — the control-repo copy of the
-# dev-environment-facade skill's reference checker. The spec is that skill's
-# "Enforcement" section; the canonical name list is vocabulary.txt. The
+# Target-vocabulary conformance check — the reference checker for the
+# dev-environment-facade skill of the engineering-discipline plugin. The spec
+# is that skill's references/conformance.md; each name's promise is in its
+# references/vocabulary.md; the canonical name list is vocabulary.txt. The
 # machine checks names and composition; whether same-named targets keep
 # the same *promise* across sibling repos stays with review.
 #
-# Two copies exist ON PURPOSE, serving different consumers: the methodology
-# repo's copy is read by an agent alongside the skill prose, this one is
-# executed by gates. A repo adopts one tier or the other, never both. The
-# ONLY difference is manifest resolution (below): the methodology copy
-# defaults to a repo-relative vendored path, because a repo that vendors the
-# skill already has the manifest; this copy defaults to the manifest shipped
-# beside it, because a remote pre-commit consumer has no vendored copy to
-# point at — that default is exactly what lets this be consumed at a pinned
-# rev without vendoring anything.
+# This is the only copy of the checker. The manifest defaults to the file
+# shipped beside this script, because a remote pre-commit consumer has no
+# vendored copy to point at — that default is what lets this be consumed at
+# a pinned rev without vendoring anything.
 #
 # The vocabulary is a SHARED cross-repo standard, so the manifest travels
 # with the checker rather than being copied into each consumer. Override
@@ -136,7 +132,7 @@ any_glob() {
   return 1
 }
 
-# --- capability markers (tokens defined in the skill's Enforcement section).
+# --- capability markers (tokens defined in the skill's references/conformance.md).
 # Positional params only — no shared-name globals, so the autofix recursion
 # and the manifest read loop cannot clobber each other.
 fires() { # fires <capability> <name>
