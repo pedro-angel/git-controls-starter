@@ -199,7 +199,10 @@ fires() { # fires <capability> <name>
       return 1 ;;
     hookcfg) [ -f .pre-commit-config.yaml ] || [ -f lefthook.yml ] \
                || [ -d .husky ] ;;
-    docs)  [ -f mkdocs.yml ] || [ -f mkdocs.yaml ] || [ -d docs/source ] ;;
+    # docs: MkDocs, or Sphinx with its config in docs/source/ (separate source
+    # and build dirs) or in docs/conf.py (sphinx-quickstart's default layout).
+    docs)  [ -f mkdocs.yml ] || [ -f mkdocs.yaml ] || [ -d docs/source ] \
+             || [ -f docs/conf.py ] ;;
     env)   [ -f uv.lock ] || [ -f poetry.lock ] || [ -f pyproject.toml ] \
              || [ -f package.json ] ;;
     *)     die "unknown capability token in manifest: '$1'" ;;
